@@ -1,0 +1,129 @@
+nadam@user:~$ sudo userdef Nadash 1234 Nadagrp
+[sudo] password for nadam:
+-----------Arguments sent-----------------
+Username: Nadash
+Password: 1234
+Groupname: Nadagrp
+------------------------------------------
+Creating user Nadash...
+User Nadash added successfully.
+
+Setting password for Nadash...
+Password is set for user Nadash
+
+----------Initial User information for Nadash-------------
+
+uid=1001(Nadash) gid=100(users) groups=100(users)
+
+-------------------------------------------------
+
+Creating new group Nadagrp with GID ...
+Group Nadagrp created successfully
+Adding user Nadash to supplementary group Nadagrp...
+
+User Nadash added to supplementary group Nadagrp successfully.
+
+---------User info AFTER adding to the assigned group-----------
+
+uid=1001(Nadash) gid=100(users) groups=100(users),200(Nadagrp)
+
+----------------------------------------------------------------
+
+changing Nadash user ID to UID=1600
+UserID of Nadash changed to successfully
+
+Changing the primary group of Nadash to Nadagrp
+
+Primary group of user Nadash changed successfully
+
+-------------Final User Information--------------
+
+uid=1600(Nadash) gid=200(Nadagrp) groups=200(Nadagrp)
+
+--------------------------------------------------
+
+nadam@user:~$ cd /mnt/d/Linux\ administration\ Diploma/
+nadam@user:/mnt/d/Linux administration Diploma$ cd Linux\ admin.\ course\ project/
+nadam@user:/mnt/d/Linux administration Diploma/Linux admin. course project$ cd part1
+nadam@user:/mnt/d/Linux administration Diploma/Linux admin. course project/part1$ ./fileprep.sh dir Nadash
+Directory dir and files are created
+Content written to all files.
+--- CHECKING CONTENTS BEFORE TAR ---
+total 0
+-rwxrwxrwx 1 nadam nadam 27 Nov 22  2025 hello.c
+-rwxrwxrwx 1 nadam nadam 27 Nov 22  2025 hello.h
+-rwxrwxrwx 1 nadam nadam 26 Nov 22  2025 main.c
+-rwxrwxrwx 1 nadam nadam 26 Nov 22  2025 main.h
+------------------------------------
+compressing and archiving directory..
+Directory compressed into files.tar.gz
+
+--------Moving tar file to Nadash home directory--------
+
+cp: cannot stat '/home/Nadash/files.tar.gz': Permission denied
+Failed to copy to Nadash's home directory
+Changing directory permissions..
+dir/
+dir/hello.c
+tar: dir/hello.c: time stamp 2025-11-22 19:31:08 is 402.631471661 s in the future
+dir/hello.h
+tar: dir/hello.h: time stamp 2025-11-22 19:31:08 is 402.631343131 s in the future
+dir/main.c
+tar: dir/main.c: time stamp 2025-11-22 19:31:08 is 402.631204362 s in the future
+dir/main.h
+tar: dir/main.h: time stamp 2025-11-22 19:31:08 is 402.63102825 s in the future
+tar: dir: time stamp 2025-11-22 19:31:08 is 402.630930543 s in the future
+Archive copied to Nadash's home directory and extracted successfully
+nadam@user:/mnt/d/Linux administration Diploma/Linux admin. course project/part1$ su - Nadash
+Password:
+Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sat Nov 22 19:25:20 EET 2025
+
+  System load:  0.0                Processes:             11
+  Usage of /:   0.7% of 250.98GB   Users logged in:       0
+  Memory usage: 1%                 IPv4 address for eth0: 172.19.78.40
+  Swap usage:   0%
+
+
+This message is shown once a day. To disable it please create the
+/home/Nadash/.hushlogin file.
+Nadash@user:~$ ls
+dir
+Nadash@user:~$ ls dir
+hello.c  hello.h  main.c  main.h
+Nadash@user:~$ ls -RL dir
+dir:
+hello.c  hello.h  main.c  main.h
+Nadash@user:~$ ls -il dir
+total 16
+12221 -rwxr-xr-x 1 nadam nadam 27 Nov 22  2025 hello.c
+12241 -rwxr-xr-x 1 nadam nadam 27 Nov 22  2025 hello.h
+12404 -rwxr-xr-x 1 nadam nadam 26 Nov 22  2025 main.c
+12688 -rwxr-xr-x 1 nadam nadam 26 Nov 22  2025 main.h
+Nadash@user:~$ sudo chown -R Nadash dir
+[sudo] password for Nadash:
+Nadash@user:~$ ls -il dir
+total 16
+12221 -rwxr-xr-x 1 Nadash nadam 27 Nov 22  2025 hello.c
+12241 -rwxr-xr-x 1 Nadash nadam 27 Nov 22  2025 hello.h
+12404 -rwxr-xr-x 1 Nadash nadam 26 Nov 22  2025 main.c
+12688 -rwxr-xr-x 1 Nadash nadam 26 Nov 22  2025 main.h
+Nadash@user:~$ grep 'f*' dir
+grep: dir: Is a directory
+Nadash@user:~$ grep -r "file" dir
+dir/main.h:this file is named main.h
+dir/hello.c:this file is named hello.c
+dir/hello.h:this file is named hello.h
+dir/main.c:this file is named main.c
+Nadash@user:~$ cd dir
+Nadash@user:~/dir$ ls
+hello.c  hello.h  main.c  main.h
+Nadash@user:~/dir$ rm *.c
+Nadash@user:~/dir$ ls
+hello.h  main.h
+Nadash@user:~/dir$

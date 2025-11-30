@@ -1,0 +1,85 @@
+#!/bin/bash
+
+#echo "Please enter Username, Password and Groupname"
+
+USERNAME=$1
+USERPASS=$2
+GROUPNAME=$3
+NEW_GID=200
+NEW_UID=1600
+
+#check that all arguments are passed
+if [ -z "$USERNAME" ] || [ -z "$USERPASS" ] || [ -z "$GROUPNAME" ];then
+	echo "All arguments must be provided"
+	exit 1
+fi
+
+#Check that the script is run with "sudo" permission.
+#"USER" is an environment variable that holds the username of the user running the script
+if [ "$EUID" -ne 0 ];then
+	echo " This script must be run with "sudo" or as the "root" user"
+	exit 1
+fi
+
+#Display the arguments sent
+echo "-----------Arguments sent-----------------"
+echo "Username: "$USERNAME" "
+echo "Password: "$USERPASS" "
+echo "Groupname: "$GROUPNAME" "
+echo "------------------------------------------"
+
+
+
+echo "Creating user "$USERNAME"... "
+#(-N_ prevents the default group creation)
+useradd -N -m -s /bin/bash $USERNAME && echo "User "$USERNAME" added successfully."
+
+#spacing between lines
+echo
+
+echo "Setting password for "$USERNAME"... "
+echo "$USERNAME:$USERPASS" | chpasswd && echo "Password is set for user "$USERNAME" "
+
+#spacing between lines
+echo
+
+echo "----------Initial User information for "$USERNAME"-------------"
+echo
+id $USERNAME
+echo
+echo "-------------------------------------------------"
+echo
+
+#creating a new group
+echo "Creating new group $GROUPNAME with GID "$GID"..."
+groupadd -g "$NEW_GID" "$GROUPNAME" && echo "Group "$GROUPNAME" created successfully"
+
+echo "Adding user $USERNAME to supplementary group $GROUPNAME..."
+echo
+usermod -aG "$GROUPNAME" "$USERNAME" && echo "User $USERNAME added to supplementary group $GROUPNAME successfully."
+
+echo
+echo "---------User info AFTER adding to the assigned group-----------"
+echo
+id "$USERNAME"
+echo
+echo "----------------------------------------------------------------"
+echo
+
+#changing user ID to UID=1600
+echo "changing "$USERNAME" user ID to UID=1600"
+usermod -u "$NEW_UID" "$USERNAME" && echo "UserID of "$USERNAME" changed to successfully"
+echo
+
+#changing primary group of the user
+echo "Changing the primary group of "$USERNAME" to "$GROUPNAME" "
+echo
+usermod -g "$GROUPNAME" "$USERNAME" && echo "Primary group of user "$USERNAME" changed successfully"
+echo
+
+echo "-------------Final User Information--------------"
+echo
+id "$USERNAME"
+echo
+echo "--------------------------------------------------"
+echo

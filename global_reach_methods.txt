@@ -1,0 +1,61 @@
+
+solutions to run the userdef script globally and without requiring it full path (without using its path or the .sh extension)
+
+#METHOD 1: Moving to a Standard PATH Directory
+
+This method moves the executable script to a location the system is already configured to search (/usr/local/bin).
+
+1.  The script must have execute permission and should be renamed to remove the .sh extension.
+
+    $ chmod +x userdef.sh
+    $ mv userdef.sh userdef
+
+2.  Move the prepared script into the /usr/local/bin folder.
+
+    $ sudo mv userdef /usr/local/bin/
+
+---------------------------------------------------------
+
+# METHOD 2: Adding the Script's Directory to PATH
+
+This method keeps the script in its original project location but requires configuration changes to the user's shell profile.
+
+
+1.  Determine the absolute path to the directorY (e.g., /mnt/d/Linux administration Diploma/...).
+
+
+2.  Ensure the script is executable:
+    $ chmod +x userdef.sh
+
+---------------------------------------------------------
+
+# Making the Change Permanent
+
+This ensures the script remains globally reachable even after a system reboot or opening a new terminal.
+
+*   For METHOD 1:
+    No action required. The directory /usr/local/bin is permanently included in the system's default PATH configuration.
+
+*   For METHOD 2:
+    Permanently edit the user's shell startup file (~/.bashrc) to export the new path.
+
+    $ nano ~/.bashrc
+
+    Add the following line to the end of the file (REPLACE the path with THE actual directory):
+    export PATH="$PATH:/mnt/d/Linux administration Diploma/Linux admin. course project/part1/"
+
+---------------------------------------------------------
+
+# Making the Change Immediate
+
+This applies the change to the current terminal session without waiting for a new login.
+
+*   For METHOD 1:
+    No action required.
+
+*   For METHOD 2:
+    Run the 'source' command to reload the configuration file into the current shell environment.
+
+    $ source ~/.bashrc
+
+=========================================================
